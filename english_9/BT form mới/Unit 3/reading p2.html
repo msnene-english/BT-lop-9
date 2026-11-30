@@ -531,7 +531,7 @@
 
     function startQuiz() {
         document.getElementById('start-overlay').style.display = 'none';
-        audioMission.play(); // Chơi 1 lần khi bắt đầu
+        Promise.resolve(audioMission.play()).catch(() => {}); // Chơi 1 lần khi bắt đầu
     }
 
     function toggleTrans(btn) {

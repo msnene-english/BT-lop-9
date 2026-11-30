@@ -529,7 +529,7 @@
         function startTest() {
             document.getElementById('start-overlay').style.display = 'none';
             const intro = document.getElementById('intro-audio');
-            intro.play();
+            Promise.resolve(intro.play()).catch(() => {});
             if(audioCtx.state === 'suspended') audioCtx.resume();
         }
 
